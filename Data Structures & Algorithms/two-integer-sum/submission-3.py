@@ -1,41 +1,41 @@
 '''
-1. Understand
-- Inputs a list of ints, and an int target
-- Outputs a list of ints
-- This function finds two suitable numbers that adds towards the target value and captures the index of those values
-- Use two pointers to make sure every different combination of numbers is scanned
-- Possible edge cases:
-    - 1 value in list
+UNDERSTAND:
+- Inputs an array of int
+- Outputs an array of int of INDICIES
+- Core logic:
+    - Fetch two numbers from the array that will add up to the target
+- Edge cases:
+    - 2 elements in array, return those 2 elements
 
-2. Plan (Approach 1)
-- Create a variable named pointer1, pointing to the first element of the list = 0
-- Create a variable named pointer2, pointing to the second element of the list = 0
-- Use a while loop until nums[pointer1] == nums[-2]
-    - When starting with pointer1 at the first element, check to see if pointer1 + pointer2 == target:
-        - Return [ pointer1 , pointer2 ]
-        - Else: pointer2++
-    - If nums[pointer2] == nums[-1]:
-        - pointer1++
-        - pointer2 = pointer1 + 1
-- Return "[-1 , -1] (wrong output)"
+PLAN:
+- Create function and validate code
+- Create empty hashmap
+- Create for loop, looping over the array
+    - The compliment is when you subtract the current element from the target, and check to see if its in the array
+    - 
 
-3. Implement
+IMPLEMENT:
 '''
 
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
-        pointer1 = 0
-        pointer2 = 1
-
-        while not pointer1 == len(nums):
-            if(nums[pointer1] + nums[pointer2] == target):
-                return [pointer1 , pointer2]
-            else:
-                pointer2 += 1
-            if(pointer2 == len(nums)):
-                pointer1 += 1
-                pointer2 = pointer1 + 1
-        return [-1]
-
-
+        if(len(nums) == 2):
+            return [0, 1]
         
+        hashmap = {}
+
+        for i in range(len(nums)):
+            print(i)
+            difference = target - nums[i]
+
+            if(nums[i] in hashmap):
+                return [hashmap.get(nums[i]), i]
+            else:
+                print(difference, "wasnt in hashmap")
+                hashmap.update({difference : i})
+
+        print(hashmap)
+        return [-1,-1]
+
+
+
